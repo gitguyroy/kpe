@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PropLearn Kolkata: property law and finance, explained with Sid of Elgin road</title>
+<meta name="claude:search" content="An education website that explains property law and home finance in Kolkata, West Bengal. Step-by-step lessons for buying, selling, renting and financing, a progress tracker, and a stamp duty and home loan EMI calculator. Styled like an online learning platform (Codecademy, DesignLab) in navy and yellow, with a dark mode.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{bg:'var(--bg)',soft:'var(--soft)',card:'var(--card)',ink:'var(--ink)',mut:'var(--mut)',line:'var(--line)',navy:'#10162F',gold:'#FFD300'}}}}</script>
+<style>
+:root{--bg:#fff;--soft:#F4F6FB;--card:#fff;--ink:#10162F;--mut:#5B6478;--line:#E2E6F0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B1020;--soft:#10162F;--card:#151C36;--ink:#F4F6FB;--mut:#A3ACC4;--line:#262E4D;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0B1020;--soft:#10162F;--card:#151C36;--ink:#F4F6FB;--mut:#A3ACC4;--line:#262E4D;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #FFD300;outline-offset:2px}
+input{background:var(--soft);border:1px solid var(--line);border-radius:.5rem;padding:.5rem .75rem;width:100%}
+</style>
+</head>
+<body class="antialiased">
+<header class="sticky z-50 bg-bg border-b border-line" style="top:env(safe-area-inset-top,0px)">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#" class="font-extrabold text-lg">🏛️ PropLearn <span class="text-mut font-semibold">Kolkata</span></a>
+    <nav class="flex items-center gap-4 text-sm font-semibold">
+      <a href="#learn" class="hidden sm:inline hover:underline">Learn</a>
+      <a href="#tools" class="hidden sm:inline hover:underline">Calculators</a>
+      <a href="#soon" class="hidden sm:inline hover:underline">What’s next</a>
+      <button id="th" aria-label="Toggle dark mode" class="w-9 h-9 rounded-lg border border-line">🌓</button>
+      <a href="#learn" class="bg-gold text-navy rounded-lg px-4 py-2 font-bold">Start learning</a>
+    </nav>
+  </div>
+</header>
+
+<section class="bg-navy text-white">
+  <div class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="text-gold font-bold text-sm uppercase tracking-wide">Kolkata · West Bengal</p>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mt-3">Know the law before you buy, sell or rent. with Sid</h1>
+      <p class="mt-4 text-white/75 text-lg">Short, plain-English lessons on property rules, RERA, stamp duty, tax and home loans, built for first-timers.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#learn" class="bg-gold text-navy font-bold rounded-lg px-6 py-3">Pick a path</a>
+        <a href="#tools" class="border border-white/30 rounded-lg px-6 py-3 font-semibold">Try the calculators</a>
+      </div>
+    </div>
+    <div class="bg-white/10 rounded-2xl p-6 flex items-center gap-6">
+      <div class="relative w-28 h-28 shrink-0">
+        <svg viewBox="0 0 100 100" class="w-28 h-28 -rotate-90"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle id="ring" cx="50" cy="50" r="40" fill="none" stroke="#FFD300" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3"/></svg>
+        <div id="pct" class="absolute inset-0 grid place-items-center font-extrabold text-2xl">0%</div>
+      </div>
+      <div><p class="font-bold text-lg">Your progress</p><p id="cnt" class="text-white/70 text-sm">0 of 12 lessons complete</p><p class="text-white/70 text-sm mt-2">Buy · Sell · Rent · Finance</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="learn" class="max-w-6xl mx-auto px-4 py-16">
+  <h2 class="text-3xl font-extrabold">Choose your learning path</h2>
+  <p class="text-mut mt-2">Three lessons each, about four minutes per lesson.</p>
+  <div id="paths" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8"></div>
+  <div class="grid lg:grid-cols-3 gap-6 mt-8">
+    <div id="list" class="space-y-2"></div>
+    <article id="lesson" class="lg:col-span-2 bg-card border border-line rounded-2xl p-6 md:p-8"></article>
+  </div>
+</section>
+
+<section id="tools" class="bg-soft">
+  <div class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-extrabold">Run the numbers</h2>
+    <p class="text-mut mt-2">Rates are editable because they vary by area, value and date. Confirm them at wbregistration.gov.in.</p>
+    <div class="grid md:grid-cols-2 gap-6 mt-8">
+      <div class="bg-card border border-line rounded-2xl p-6">
+        <h3 class="font-bold text-lg">Cost of buying</h3>
+        <div class="grid grid-cols-3 gap-3 mt-4 text-sm font-semibold">
+          <label class="col-span-3">Property value (₹)<input id="pr" type="number" value="6000000" class="mt-1"></label>
+          <label>Stamp duty %<input id="sd" type="number" value="6" step="0.5" class="mt-1"></label>
+          <label>Registration %<input id="rg" type="number" value="1" step="0.5" class="mt-1"></label>
+        </div>
+        <div id="o1" class="mt-4 text-sm"></div>
+      </div>
+      <div class="bg-card border border-line rounded-2xl p-6">
+        <h3 class="font-bold text-lg">Home loan EMI</h3>
+        <div class="grid grid-cols-3 gap-3 mt-4 text-sm font-semibold">
+          <label class="col-span-3">Loan amount (₹)<input id="ln" type="number" value="4500000" class="mt-1"></label>
+          <label>Rate % (example)<input id="ir" type="number" value="8.5" step="0.1" class="mt-1"></label>
+          <label>Years<input id="yr" type="number" value="20" class="mt-1"></label>
+        </div>
+        <div id="o2" class="mt-4 text-sm"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="soon" class="max-w-6xl mx-auto px-4 py-16">
+  <h2 class="text-3xl font-extrabold">What’s next</h2>
+  <p class="text-mut mt-2 max-w-2xl">Education comes first. We’re building towards one trusted place where home seekers, owners, landlords, developers, brokers and lenders can transact with confidence.</p>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+    <div class="border border-dashed border-line rounded-2xl p-5"><p class="text-2xl">🏘️</p><p class="font-bold mt-2">Verified listings</p><p class="text-sm text-mut">Homes and rentals with checked documents.</p></div>
+    <div class="border border-dashed border-line rounded-2xl p-5"><p class="text-2xl">⚖️</p><p class="font-bold mt-2">Legal help</p><p class="text-sm text-mut">Title checks and agreements from vetted professionals.</p></div>
+    <div class="border border-dashed border-line rounded-2xl p-5"><p class="text-2xl">🏦</p><p class="font-bold mt-2">Banks and lenders</p><p class="text-sm text-mut">Compare loan offers in one place.</p></div>
+    <div class="border border-dashed border-line rounded-2xl p-5"><p class="text-2xl">🏗️</p><p class="font-bold mt-2">Developers and RERA</p><p class="text-sm text-mut">Registered projects with clear status.</p></div>
+  </div>
+</section>
+
+<footer class="bg-navy text-white/75 text-sm">
+  <div class="max-w-6xl mx-auto px-4 py-10">
+    <p class="font-bold text-white">Official sources</p>
+    <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+      <a class="underline" target="_blank" rel="noopener" href="https://rera.wb.gov.in">WBRERA (rera.wb.gov.in)</a>
+      <a class="underline" target="_blank" rel="noopener" href="https://wbregistration.gov.in">Registration and stamp revenue</a>
+      <a class="underline" target="_blank" rel="noopener" href="https://banglarbhumi.gov.in">Banglarbhumi land records</a>
+    </p>
+    <p class="mt-5">General education only, not legal, tax or financial advice. Rules and rates change; this content was checked against public sources in December 2026. Confirm with official portals and a qualified lawyer or chartered accountant before you act.</p>
+  </div>
+</footer>
+
+<script>
+const P={
+buy:{n:'Buying',e:'🏠',l:[
+['Check the title first',4,['Ask for the full chain of title: the mother deed and every deed since, ideally 30 years.','Get a search or encumbrance report from the registration office to confirm no mortgage or dispute.','Match the seller’s name in municipal (KMC) property tax records, or in land records for land.'],'A seller who cannot show every earlier deed, or whose name is not mutated in the records.'],
+['RERA: check the project',4,['Projects above 500 sq m or with more than 8 apartments must register with WBRERA. Verify the number at rera.wb.gov.in.','Flats are sold by carpet area, and 70% of buyer money must sit in a separate project account.','The promoter is liable for structural defects for 5 years after possession.'],'Launch ads quoting only super built-up area, or a project with no RERA number.'],
+['Agreement, duty and registration',5,['Sign an agreement for sale first, then the sale deed, which is registered at the sub-registrar’s office.','Stamp duty and a registration fee (about 1%) are paid on the higher of deed value or assessed market value.','After registration, apply for mutation and update your property tax record.'],'Under-stating the deed value to save duty. It invites notices and penalties.']]},
+sell:{n:'Selling',e:'🔑',l:[
+['Make your papers sale-ready',4,['Keep the title deeds, mutation, paid property tax receipts and any society or builder no-dues ready.','All co-owners and legal heirs must sign. If inherited, get legal heir or succession papers.','If mortgaged, get the loan closure letter and original documents back from the bank.'],'Selling without every co-owner’s consent. The sale can be challenged later.'],
+['Tax on your sale',5,['Held more than 24 months: long-term gain taxed at 12.5% without indexation.','If bought before 23 July 2024, resident individuals and HUFs can compare this with 20% with indexation.','Held 24 months or less: the gain is added to your income and taxed at slab rates.','Reinvesting in a house or specified bonds (up to ₹50 lakh, within 6 months) can reduce the tax, with conditions.'],'Section numbers changed under the Income-tax Act, 2025 (from 1 April 2026). Ask a chartered accountant.'],
+['Buyer’s TDS and safe payment',3,['If the price or stamp duty value is ₹50 lakh or more, the buyer deducts 1% TDS and deposits it.','You get credit for it in your tax statement. Check that it appears.','Take payment by bank transfer or cheque. Cash receipts of ₹2 lakh or more in a transaction are restricted.'],'Handing over possession or original documents before the full amount clears.']]},
+rent:{n:'Renting',e:'📄',l:[
+['Rent agreement basics',4,['Put it in writing: names, rent, deposit, duration, lock-in, notice period, yearly increase and permitted use.','A lease longer than one year must be registered. Many use 11-month leave and licence agreements.','Stamp duty on the agreement follows West Bengal rules.'],'Verbal deals. They are very hard to prove in a dispute.'],
+['Rights of tenant and landlord',4,['Tenancies in West Bengal are shaped by the West Bengal Premises Tenancy Act, 1997 and by your agreement.','A landlord cannot simply throw a tenant out. Eviction needs valid grounds and due process.','Tenants should get a rent receipt for every payment.'],'Assuming tenancy rules are the same in every state. Ask a lawyer how they apply to your premises.'],
+['Deposit, increase and exit',3,['Write down the deposit amount and the conditions for refund.','Photograph the flat and sign an inventory list on move-in day.','Give written notice as per the agreement and get the handover and refund confirmed in writing.'],'Agreements that say nothing on repairs, increases or notice.']]},
+fin:{n:'Finance',e:'💰',l:[
+['Home loan basics',4,['Your EMI depends on loan amount, rate and tenure. Banks fund only part of the price, so you arrange the down payment.','Floating-rate home loans are linked to an external benchmark such as the repo rate.','RBI rules bar prepayment charges on floating-rate home loans to individuals.'],'Bundled insurance and high processing fees. Ask for every charge in writing.'],
+['Total cost of buying',4,['Add stamp duty and registration (together roughly 7–8% in Kolkata) to the price.','Under-construction flats attract GST. Completed flats with a completion certificate generally do not.','Budget for legal fees, maintenance deposits and moving costs too.'],'Treating the quoted price as the final price. Use the calculator below.'],
+['Tax benefits and credit health',3,['Home loan interest and principal deductions are mainly available under the old tax regime.','A higher credit score, often 750 or more, usually gets you better rates.','The bank’s legal check protects the bank. It does not replace your own title check.'],'Choosing a tax regime without comparing both. Ask a chartered accountant.']]}
+};
+const $=id=>document.getElementById(id);
+let cur='buy',idx=0,done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('pl')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('pl',JSON.stringify([...done]))}catch(e){}};
+function render(){
+  const tot=12,d=done.size;
+  $('ring').style.strokeDashoffset=251.3*(1-d/tot);
+  $('pct').textContent=Math.round(d/tot*100)+'%';
+  $('cnt').textContent=d+' of '+tot+' lessons complete';
+  $('paths').innerHTML=Object.entries(P).map(([k,p])=>{
+    const c=p.l.filter((_,i)=>done.has(k+i)).length;
+    return `<button data-p="${k}" class="text-left bg-card border border-line rounded-2xl p-5 hover:-translate-y-0.5 transition ${k==cur?'ring-2 ring-gold':''}"><div class="text-3xl">${p.e}</div><h3 class="font-bold mt-3">${p.n}</h3><p class="text-sm text-mut">${p.l.length} lessons · ${p.l.reduce((a,l)=>a+l[1],0)} min</p><div class="h-1.5 bg-soft rounded mt-3"><div class="h-full bg-gold rounded" style="width:${c/p.l.length*100}%"></div></div></button>`}).join('');
+  const p=P[cur];
+  $('list').innerHTML=p.l.map((l,i)=>`<button data-i="${i}" class="w-full text-left flex gap-3 items-center rounded-xl border border-line p-4 ${i==idx?'bg-card ring-2 ring-gold':'bg-soft'}"><span class="w-6 h-6 shrink-0 rounded-full grid place-items-center text-xs font-bold ${done.has(cur+i)?'bg-gold text-navy':'border border-line text-mut'}">${done.has(cur+i)?'✓':i+1}</span><span class="font-semibold text-sm">${l[0]}</span></button>`).join('');
+  const l=p.l[idx],ok=done.has(cur+idx);
+  $('lesson').innerHTML=`<p class="text-xs font-bold uppercase text-mut">${p.n} · Lesson ${idx+1} of ${p.l.length} · ${l[1]} min</p><h3 class="text-2xl font-extrabold mt-1">${l[0]}</h3><ul class="mt-5 space-y-3">${l[2].map(b=>`<li class="flex gap-3"><span class="text-gold font-bold">✓</span><span>${b}</span></li>`).join('')}</ul><div class="mt-6 rounded-xl border-l-4 border-gold bg-soft p-4 text-sm"><b>Watch out for:</b> ${l[3]}</div><div class="mt-6 flex flex-wrap gap-3"><button id="mk" class="${ok?'border border-line':'bg-gold text-navy'} font-bold rounded-lg px-5 py-2.5">${ok?'Completed ✓ (undo)':'Mark complete'}</button><button id="nx" class="border border-line font-semibold rounded-lg px-5 py-2.5">Next lesson →</button></div>`;
+  $('mk').onclick=()=>{const k=cur+idx;done.has(k)?done.delete(k):done.add(k);save();render()};
+  $('nx').onclick=()=>{if(idx<p.l.length-1)idx++;else{const ks=Object.keys(P);cur=ks[(ks.indexOf(cur)+1)%ks.length];idx=0}render()};
+}
+$('paths').onclick=e=>{const b=e.target.closest('[data-p]');if(b){cur=b.dataset.p;idx=0;render()}};
+$('list').onclick=e=>{const b=e.target.closest('[data-i]');if(b){idx=+b.dataset.i;render()}};
+$('th').onclick=()=>{const r=document.documentElement,d=(r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';r.dataset.theme=d?'light':'dark'};
+const n=v=>'₹'+Math.round(v).toLocaleString('en-IN'),g=id=>parseFloat($(id).value)||0;
+const row=(a,b,x)=>`<div class="flex justify-between py-2 border-b border-line ${x?'font-bold':''}"><span class="text-mut">${a}</span><span>${b}</span></div>`;
+function calc(){
+  const p=g('pr'),s=p*g('sd')/100,r=p*g('rg')/100;
+  $('o1').innerHTML=row('Stamp duty',n(s))+row('Registration fee',n(r))+row('Total with duties',n(p+s+r),1)+(p>=5e6?`<p class="mt-3 text-mut">The buyer also deducts 1% TDS (about ${n(p*.01)}) from the payment to the seller. It is part of the price, not an extra cost. Duty applies to the higher of deed value or market value.</p>`:'');
+  const L=g('ln'),m=g('ir')/1200,t=g('yr')*12,e=t?(m?L*m*Math.pow(1+m,t)/(Math.pow(1+m,t)-1):L/t):0;
+  $('o2').innerHTML=row('Monthly EMI',n(e),1)+row('Total interest',n(e*t-L))+row('Total repayment',n(e*t));
+}
+document.querySelectorAll('#tools input').forEach(i=>i.oninput=calc);
+render();calc();
+</script>
+</body>
+</html>
